@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Apps 31–40</title>
+<style>
+body{font-family:Arial;margin:0;background:#f3f5f7}
+nav{background:#222;padding:10px}
+nav button{margin:3px;padding:8px;color:#fff;background:#444;border:none}
+.container{padding:20px}
+.card{background:#fff;padding:20px;border-radius:6px}
+input,select,button{width:100%;padding:8px;margin:5px 0}
+ul{padding-left:20px}
+img{max-width:150px;border-radius:6px}
+.bar{height:20px;background:#4caf50;color:#fff;text-align:center}
+</style>
+</head>
+
+<body>
+<nav>
+<script>
+for(let i=31;i<=40;i++){
+document.write(`<button onclick="show(${i})">${i}</button>`)
+}
+</script>
+</nav>
+
+<div class="container">
+<div id="app" class="card">
+<h2>Select Task (31–40)</h2>
+</div>
+</div>
+
+<script>
+let customers=[], tickets=[], attendance=[], logins=[];
+
+/* MAIN SWITCH */
+function show(n){
+let a=document.getElementById("app");
+
+/* 31 Mini CRM */
+if(n==31){
+a.innerHTML=`
+<h2>Mini CRM</h2>
+<input id="cname" placeholder="Customer Name">
+<button onclick="addCustomer()">Add</button>
+<ul id="clist"></ul>`;
+}
+
+/* 32 Support Ticket */
+if(n==32){
+a.innerHTML=`
+<h2>Support Tickets</h2>
+<input id="issue" placeholder="Issue">
+<button onclick="addTicket()">Create Ticket</button>
+<ul id="tlist"></ul>`;
+}
+
+/* 33 Attendance */
+if(n==33){
+a.innerHTML=`
+<h2>Attendance</h2>
+<input id="ename" placeholder="Employee Name">
+<button onclick="mark()">Mark Present</button>
+<ul id="alist"></ul>`;
+}
+
+/* 34 Analytics */
+if(n==34){
+a.innerHTML=`
+<h2>Dashboard Analytics</h2>
+<p>Users</p><div class="bar" style="width:70%">70%</div>
+<p>Sales</p><div class="bar" style="width:50%">50%</div>
+<p>Growth</p><div class="bar" style="width:80%">80%</div>`;
+}
+
+/* 35 Form Wizard */
+if(n==35){
+a.innerHTML=`
+<h2>Form Wizard</h2>
+<select id="type" onchange="step()">
+<option value="">Select</option>
+<option value="student">Student</option>
+<option value="employee">Employee</option>
+</select>
+<div id="step"></div>`;
+}
+
+/* 36 Role Management */
+if(n==36){
+a.innerHTML=`
+<h2>User Role</h2>
+<select id="role">
+<option>User</option>
+<option>Admin</option>
+</select>
+<button onclick="setRole()">Set Role</button>
+<p id="rout"></p>`;
+}
+
+/* 37 Poll */
+if(n==37){
+a.innerHTML=`
+<h2>Polling</h2>
+<button onclick="vote('Yes')">Yes</button>
+<button onclick="vote('No')">No</button>
+<p id="poll"></p>`;
+}
+
+/* 38 Image Upload */
+if(n==38){
+a.innerHTML=`
+<h2>Image Upload</h2>
+<input type="file" onchange="loadImg(event)">
+<img id="img">`;
+}
+
+/* 39 Notification Pref */
+if(n==39){
+a.innerHTML=`
+<h2>Notification Preference</h2>
+<label><input type="checkbox" id="email"> Email</label>
+<label><input type="checkbox" id="sms"> SMS</label>
+<button onclick="savePref()">Save</button>`;
+}
+
+/* 40 Login History */
+if(n==40){
+a.innerHTML=`
+<h2>Login History</h2>
+<button onclick="addLogin()">Login</button>
+<ul id="lh"></ul>`;
+}
+}
+
+/* FUNCTIONS */
+function addCustomer(){
+customers.push(cname.value);
+clist.innerHTML=customers.map(c=>`<li>${c}</li>`).join("");
+}
+
+function addTicket(){
+tickets.push(issue.value);
+tlist.innerHTML=tickets.map(t=>`<li>${t} (Open)</li>`).join("");
+}
+
+function mark(){
+attendance.push(ename.value+" - Present");
+alist.innerHTML=attendance.map(a=>`<li>${a}</li>`).join("");
+}
+
+function step(){
+step.innerHTML=type.value=="student"?"Student ID Field":"Employee ID Field";
+}
+
+function setRole(){
+rout.innerText="Current Role: "+role.value;
+}
+
+let yes=0,no=0;
+function vote(v){
+v=="Yes"?yes++:no++;
+poll.innerText=`Yes: ${yes} | No: ${no}`;
+}
+
+function loadImg(e){
+img.src=URL.createObjectURL(e.target.files[0]);
+}
+
+function savePref(){
+localStorage.pref=JSON.stringify({email:email.checked,sms:sms.checked});
+alert("Preferences Saved");
+}
+
+function addLogin(){
+let t=new Date().toLocaleString();
+logins.push(t);
+lh.innerHTML=logins.map(l=>`<li>${l}</li>`).join("");
+}
+</script>
+</body>
+</html>

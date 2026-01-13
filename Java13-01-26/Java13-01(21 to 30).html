@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Apps 21–30</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f4f7}
+nav{background:#222;padding:10px}
+nav button{margin:3px;padding:8px;color:#fff;background:#444;border:none}
+.container{padding:20px}
+.card{background:#fff;padding:20px;border-radius:6px}
+input,textarea,select,button{width:100%;padding:8px;margin:5px 0}
+.progress{height:20px;background:#ddd;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:green;width:0}
+.chat{border:1px solid #ccc;height:200px;overflow:auto;padding:10px}
+.msg{background:#e3e3e3;padding:5px;margin:5px 0;border-radius:5px}
+.warning{color:red;font-weight:bold}
+</style>
+</head>
+
+<body>
+<nav>
+<script>
+for(let i=21;i<=30;i++){
+document.write(`<button onclick="show(${i})">${i}</button>`)
+}
+</script>
+</nav>
+
+<div class="container">
+<div id="app" class="card">
+<h2>Select Task (21–30)</h2>
+</div>
+</div>
+
+<script>
+let activities=[], products=["Laptop","Mobile","Tablet"], regs=[];
+let timeout;
+
+function show(n){
+let a=document.getElementById("app");
+
+/* 21 Responsive Nav */
+if(n==21){
+a.innerHTML=`
+<h2>Responsive Menu</h2>
+<button onclick="toggleMenu()">☰ Menu</button>
+<ul id="menu" style="display:none">
+<li>Home</li><li>About</li><li>Contact</li>
+</ul>`;
+}
+
+/* 22 Activity Tracker */
+if(n==22){
+a.innerHTML=`
+<h2>User Activity</h2>
+<button onclick="track()">Click Me</button>
+<ul id="acts"></ul>`;
+}
+
+/* 23 Profile Completion */
+if(n==23){
+a.innerHTML=`
+<h2>Profile Completion</h2>
+<input id="name" placeholder="Name" oninput="calc()">
+<input id="email" placeholder="Email" oninput="calc()">
+<input id="phone" placeholder="Phone" oninput="calc()">
+<div class="progress"><div id="bar" class="bar"></div></div>
+<p id="per"></p>`;
+}
+
+/* 24 Survey */
+if(n==24){
+a.innerHTML=`
+<h2>Survey</h2>
+<select id="ans">
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+</select>
+<button onclick="submitSurvey()">Submit</button>
+<p id="res"></p>`;
+}
+
+/* 25 Chat UI */
+if(n==25){
+a.innerHTML=`
+<h2>Chat UI</h2>
+<div class="chat" id="chat"></div>
+<input id="msg">
+<button onclick="send()">Send</button>`;
+}
+
+/* 26 Settings */
+if(n==26){
+a.innerHTML=`
+<h2>User Settings</h2>
+<input id="setting" placeholder="Preference" oninput="saveSetting()">
+<p>Auto-saved</p>`;
+setting.value=localStorage.setting||"";
+}
+
+/* 27 Product Manager */
+if(n==27){
+a.innerHTML=`
+<h2>Product Management</h2>
+<input id="search" oninput="searchProd()">
+<ul id="plist"></ul>`;
+renderProducts();
+}
+
+/* 28 Registration Approval */
+if(n==28){
+a.innerHTML=`
+<h2>Registration Approval</h2>
+<input id="rname">
+<button onclick="addReg()">Add</button>
+<ul id="rlist"></ul>`;
+}
+
+/* 29 Form Draft */
+if(n==29){
+a.innerHTML=`
+<h2>Draft Save</h2>
+<textarea id="draft" oninput="saveDraft()"></textarea>
+<p>Draft auto saved</p>`;
+draft.value=localStorage.draft||"";
+}
+
+/* 30 Session Timeout */
+if(n==30){
+a.innerHTML=`
+<h2>Session Timeout</h2>
+<button onclick="startSession()">Start Session</button>
+<p id="warn" class="warning"></p>`;
+}
+}
+
+/* FUNCTIONS */
+function toggleMenu(){
+menu.style.display=menu.style.display=="none"?"block":"none";
+}
+
+function track(){
+activities.push("Clicked at "+new Date().toLocaleTimeString());
+acts.innerHTML=activities.map(a=>`<li>${a}</li>`).join("");
+}
+
+function calc(){
+let filled=0;
+[name,email,phone].forEach(i=>i.value&&filled++);
+let percent=(filled/3)*100;
+bar.style.width=percent+"%";
+per.innerText=percent+"% completed";
+}
+
+function submitSurvey(){
+res.innerText="You selected: "+ans.value;
+}
+
+function send(){
+chat.innerHTML+=`<div class="msg">${msg.value}</div>`;
+msg.value="";
+chat.scrollTop=chat.scrollHeight;
+}
+
+function saveSetting(){
+localStorage.setting=setting.value;
+}
+
+function renderProducts(){
+plist.innerHTML=products.map(p=>`<li>${p}</li>`).join("");
+}
+
+function searchProd(){
+let v=search.value.toLowerCase();
+plist.innerHTML=products.filter(p=>p.toLowerCase().includes(v))
+.map(p=>`<li>${p}</li>`).join("");
+}
+
+function addReg(){
+regs.push({name:rname.value,status:"Pending"});
+rlist.innerHTML=regs.map((r,i)=>
+`<li>${r.name} - ${r.status}
+<button onclick="regs[${i}].status='Approved';show(28)">Approve</button>
+</li>`).join("");
+}
+
+function saveDraft(){
+localStorage.draft=draft.value;
+}
+
+function startSession(){
+clearTimeout(timeout);
+warn.innerText="";
+timeout=setTimeout(()=>warn.innerText="Session Expiring Soon!",5000);
+}
+</script>
+</body>
+</html>

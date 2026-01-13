@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Apps 41–50</title>
+<style>
+body{font-family:Arial;margin:0;background:#f1f3f6}
+nav{background:#222;padding:10px}
+nav button{margin:3px;padding:8px;color:#fff;background:#444;border:none}
+.container{padding:20px}
+.card{background:#fff;padding:20px;border-radius:6px}
+input,select,textarea,button{width:100%;padding:8px;margin:5px 0}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #aaa;padding:6px}
+.progress{height:20px;background:#ddd;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:#4caf50;width:0}
+</style>
+</head>
+
+<body>
+<nav>
+<script>
+for(let i=41;i<=50;i++){
+document.write(`<button onclick="show(${i})">${i}</button>`)
+}
+</script>
+</nav>
+
+<div class="container">
+<div id="app" class="card">
+<h2>Select Task (41–50)</h2>
+</div>
+</div>
+
+<script>
+let projects=[], rules=[], reports=[];
+
+/* SWITCH */
+function show(n){
+let a=document.getElementById("app");
+
+/* 41 E-Learning */
+if(n==41){
+a.innerHTML=`
+<h2>E-Learning Courses</h2>
+<ul>
+<li>HTML Basics</li>
+<li>CSS Design</li>
+<li>JavaScript Essentials</li>
+</ul>`;
+}
+
+/* 42 Task Progress */
+if(n==42){
+a.innerHTML=`
+<h2>Task Progress</h2>
+<input id="p" type="range" min="0" max="100" oninput="updateBar()">
+<div class="progress"><div id="bar" class="bar"></div></div>
+<p id="pt"></p>`;
+}
+
+/* 43 Validation Rules */
+if(n==43){
+a.innerHTML=`
+<h2>Validation Rules</h2>
+<input id="rule">
+<button onclick="addRule()">Add Rule</button>
+<ul id="rlist"></ul>`;
+}
+
+/* 44 Deactivate Account */
+if(n==44){
+a.innerHTML=`
+<h2>Deactivate Account</h2>
+<button onclick="deactivate()">Deactivate</button>
+<p id="stat"></p>`;
+}
+
+/* 45 Project Tracker */
+if(n==45){
+a.innerHTML=`
+<h2>Project Tracker</h2>
+<input id="prj">
+<button onclick="addProject()">Add</button>
+<ul id="plist"></ul>`;
+}
+
+/* 46 System Settings */
+if(n==46){
+a.innerHTML=`
+<h2>System Settings</h2>
+<label><input type="checkbox"> Maintenance Mode</label>
+<label><input type="checkbox"> Notifications</label>`;
+}
+
+/* 47 Report */
+if(n==47){
+a.innerHTML=`
+<h2>User Report</h2>
+<button onclick="genReport()">Generate</button>
+<pre id="rep"></pre>`;
+}
+
+/* 48 Booking */
+if(n==48){
+a.innerHTML=`
+<h2>Booking Form</h2>
+<input placeholder="Name">
+<input type="date">
+<button>Book</button>`;
+}
+
+/* 49 Calculator */
+if(n==49){
+a.innerHTML=`
+<h2>Calculator</h2>
+<input id="a" type="number">
+<input id="b" type="number">
+<select id="op">
+<option>+</option><option>-</option>
+<option>*</option><option>/</option>
+</select>
+<button onclick="calc()">Calculate</button>
+<p id="res"></p>`;
+}
+
+/* 50 Admin Dashboard */
+if(n==50){
+a.innerHTML=`
+<h2>Mini Admin Dashboard</h2>
+<p>Total Users: 25</p>
+<p>Total Sales: ₹12,000</p>
+<p>Status: Active</p>`;
+}
+}
+
+/* FUNCTIONS */
+function updateBar(){
+bar.style.width=p.value+"%";
+pt.innerText=p.value+"% Completed";
+}
+
+function addRule(){
+rules.push(rule.value);
+rlist.innerHTML=rules.map(r=>`<li>${r}</li>`).join("");
+}
+
+function deactivate(){
+stat.innerText="Account Deactivated";
+}
+
+function addProject(){
+projects.push(prj.value);
+plist.innerHTML=projects.map(p=>`<li>${p}</li>`).join("");
+}
+
+function genReport(){
+rep.innerText="User Report\nProjects: "+projects.length;
+}
+
+function calc(){
+let x=+a.value,y=+b.value;
+let o=op.value;
+res.innerText=o=="+"?x+y:o=="-"?x-y:o=="*"?x*y:x/y;
+}
+</script>
+</body>
+</html>

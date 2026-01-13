@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Apps 11–20</title>
+<style>
+body{font-family:Arial;margin:0;background:#eef2f5}
+nav{background:#222;padding:10px}
+nav button{padding:8px;margin:3px;color:#fff;background:#444;border:none}
+.container{padding:20px}
+.card{background:#fff;padding:20px;border-radius:6px}
+input,textarea,select,button{width:100%;padding:8px;margin:5px 0}
+.error{color:red}
+.dark{background:#111;color:#fff}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #aaa;padding:6px}
+</style>
+</head>
+
+<body>
+<nav>
+<script>
+for(let i=11;i<=20;i++){
+document.write(`<button onclick="show(${i})">${i}</button>`)
+}
+</script>
+</nav>
+
+<div class="container">
+<div id="app" class="card">
+<h2>Select Task (11–20)</h2>
+</div>
+</div>
+
+<script>
+let attempts=0, adminData=[], history=[];
+
+function show(n){
+let a=document.getElementById("app");
+
+/* 11 Form Validation */
+if(n==11){
+a.innerHTML=`
+<h2>Form Validation</h2>
+<input id="email" placeholder="Email" oninput="validateEmail()">
+<p id="err" class="error"></p>`;
+}
+
+/* 12 Search Filter */
+if(n==12){
+a.innerHTML=`
+<h2>Search Products</h2>
+<input id="search" oninput="filter()" placeholder="Search">
+<ul id="plist">
+<li>Apple</li><li>Banana</li><li>Orange</li><li>Mango</li>
+</ul>`;
+}
+
+/* 13 Dashboard */
+if(n==13){
+a.innerHTML=`
+<h2>Dashboard</h2>
+<button onclick="dash('Home')">Home</button>
+<button onclick="dash('Reports')">Reports</button>
+<p id="dash"></p>`;
+}
+
+/* 14 Multi Step Form */
+if(n==14){
+a.innerHTML=`
+<h2>Multi-Step Form</h2>
+<div id="step">Step 1</div>
+<button onclick="nextStep()">Next</button>`;
+}
+
+/* 15 Theme Switch */
+if(n==15){
+a.innerHTML=`
+<h2>Theme Switcher</h2>
+<button onclick="toggleTheme()">Toggle Theme</button>`;
+}
+
+/* 16 Login Attempts */
+if(n==16){
+a.innerHTML=`
+<h2>Login Attempts</h2>
+<button onclick="attempt()">Login Try</button>
+<p id="att"></p>`;
+}
+
+/* 17 Feedback Dashboard */
+if(n==17){
+a.innerHTML=`
+<h2>Feedback Dashboard</h2>
+<button onclick="addFB()">Add Feedback</button>
+<p id="fbcount"></p>`;
+}
+
+/* 18 Admin Panel */
+if(n==18){
+a.innerHTML=`
+<h2>Admin Panel</h2>
+<input id="rec">
+<button onclick="addRec()">Add</button>
+<ul id="recs"></ul>`;
+}
+
+/* 19 Submission History */
+if(n==19){
+a.innerHTML=`
+<h2>Submission History</h2>
+<input id="sub">
+<button onclick="saveSub()">Submit</button>
+<ul id="hist"></ul>`;
+}
+
+/* 20 Notification */
+if(n==20){
+a.innerHTML=`
+<h2>Notification Center</h2>
+<button onclick="notify()">Notify</button>
+<ul id="notes"></ul>`;
+}
+}
+
+/* FUNCTIONS */
+function validateEmail(){
+err.innerText=email.value.includes("@")?"":"Invalid Email";
+}
+
+function filter(){
+let v=search.value.toLowerCase();
+[...plist.children].forEach(li=>{
+li.style.display=li.innerText.toLowerCase().includes(v)?"":"none";
+});
+}
+
+function dash(x){dash.innerText=x+" Content Loaded"}
+
+let step=1;
+function nextStep(){
+step++; step>3&&(step=1);
+document.getElementById("step").innerText="Step "+step;
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+localStorage.theme=document.body.className;
+}
+
+function attempt(){
+attempts++;
+att.innerText="Attempts: "+attempts;
+}
+
+function addFB(){
+fbcount.innerText="Total Feedbacks: "+(++attempts);
+}
+
+function addRec(){
+adminData.push(rec.value);
+recs.innerHTML=adminData.map(r=>`<li>${r}</li>`).join("");
+}
+
+function saveSub(){
+history.push(sub.value);
+hist.innerHTML=history.map(h=>`<li>${h}</li>`).join("");
+}
+
+function notify(){
+notes.innerHTML+=`<li>New Notification</li>`;
+}
+
+/* Load Theme */
+if(localStorage.theme){document.body.className=localStorage.theme;}
+</script>
+</body>
+</html>
